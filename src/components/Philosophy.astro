@@ -1,0 +1,174 @@
+---
+const principles = [
+  {
+    title: 'Esencialismo',
+    text: 'Cada elemento tiene un proposito. Eliminamos lo superfluo para revelar la belleza inherente del espacio.',
+  },
+  {
+    title: 'Contexto',
+    text: 'Disenamos en dialogo con el entorno. La arquitectura debe pertenecer al lugar donde nace.',
+  },
+  {
+    title: 'Materialidad',
+    text: 'Los materiales hablan. Seleccionamos cada textura y acabado para crear narrativas tactiles y visuales.',
+  },
+  {
+    title: 'Luz',
+    text: 'La luz natural es nuestro material primordial. Disenamos para capturar, filtrar y celebrar la luz.',
+  },
+];
+---
+
+<section class="philosophy" id="filosofia">
+  <div class="container">
+    <div class="philosophy__layout">
+      <div class="philosophy__left">
+        <span class="section-label">Nuestra Vision</span>
+        <h2 class="philosophy__title">Filosofia de Diseno</h2>
+        <div class="philosophy__statement">
+          <p>
+            Creemos que la arquitectura excepcional nace de la interseccion
+            entre la precision tecnica y la sensibilidad artistica. Nuestro
+            enfoque se fundamenta en la escucha atenta: escuchamos al espacio,
+            al contexto, al cliente y a los materiales.
+          </p>
+          <p>
+            No seguimos tendencias. Creamos espacios atemporales que envejecen
+            con gracia, donde cada decision de diseno responde a un proposito
+            claro y a una vision compartida.
+          </p>
+        </div>
+        <div class="philosophy__signature">
+          <div class="philosophy__sig-line"></div>
+          <span>Arq. Maria Elena Rios, Fundadora</span>
+        </div>
+      </div>
+      <div class="philosophy__right">
+        <div class="philosophy__principles">
+          {principles.map((principle, index) => (
+            <div class="principle">
+              <div class="principle__marker">
+                <span class="principle__dot"></span>
+                {index < principles.length - 1 && <span class="principle__line"></span>}
+              </div>
+              <div class="principle__content">
+                <h3 class="principle__title">{principle.title}</h3>
+                <p class="principle__text">{principle.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .philosophy {
+    padding: var(--space-2xl) 0;
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .philosophy__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .philosophy .section-label {
+    color: var(--color-accent);
+  }
+
+  .philosophy__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--color-white);
+    margin-bottom: var(--space-lg);
+  }
+
+  .philosophy__statement p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.9;
+    margin-bottom: var(--space-sm);
+  }
+
+  .philosophy__signature {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: var(--space-lg);
+  }
+
+  .philosophy__sig-line {
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-accent);
+  }
+
+  .philosophy__signature span {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.03em;
+  }
+
+  .philosophy__principles {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .principle {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+  }
+
+  .principle__marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .principle__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .principle__line {
+    width: 1px;
+    flex: 1;
+    min-height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-top: 0.5rem;
+  }
+
+  .principle__title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-white);
+    margin-bottom: 0.5rem;
+  }
+
+  .principle__text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .philosophy__layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+</style>

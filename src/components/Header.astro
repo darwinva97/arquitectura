@@ -1,0 +1,214 @@
+---
+const navLinks = [
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Filosofia', href: '#filosofia' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<header class="header" id="header">
+  <div class="header__inner container">
+    <a href="/" class="header__logo">
+      <span class="logo-accent">Estudio</span>
+      <span class="logo-main">Linea Pura</span>
+    </a>
+    <nav class="header__nav" id="nav">
+      {navLinks.map((link) => (
+        <a href={link.href} class="header__link">{link.label}</a>
+      ))}
+    </nav>
+    <button class="header__toggle" id="menu-toggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: all var(--transition);
+    background: transparent;
+  }
+
+  .header.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 2px;
+  }
+
+  .logo-accent {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .logo-main {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .header.scrolled .logo-main {
+    color: var(--color-primary);
+  }
+
+  .header:not(.scrolled) .logo-main {
+    color: var(--color-white);
+  }
+
+  .header:not(.scrolled) .logo-accent {
+    color: var(--color-accent);
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .header__link {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    position: relative;
+    padding: 0.25rem 0;
+  }
+
+  .header:not(.scrolled) .header__link {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .header__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-accent);
+    transition: width var(--transition);
+  }
+
+  .header__link:hover::after {
+    width: 100%;
+  }
+
+  .header__link:hover {
+    color: var(--color-accent);
+  }
+
+  .header__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1001;
+  }
+
+  .header__toggle span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--color-primary);
+    transition: all var(--transition);
+  }
+
+  .header:not(.scrolled) .header__toggle span {
+    background: var(--color-white);
+  }
+
+  .header__toggle.active span:first-child {
+    transform: rotate(45deg) translate(3px, 3px);
+  }
+
+  .header__toggle.active span:last-child {
+    transform: rotate(-45deg) translate(3px, -3px);
+  }
+
+  @media (max-width: 768px) {
+    .header__toggle {
+      display: flex;
+    }
+
+    .header__nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      background: var(--color-white);
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+      transition: right var(--transition-slow);
+    }
+
+    .header__nav.open {
+      right: 0;
+    }
+
+    .header__nav .header__link {
+      font-size: 1.2rem;
+      color: var(--color-primary) !important;
+      letter-spacing: 0.15em;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const nav = document.getElementById('nav')!;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('active');
+    nav.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  });
+
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('active');
+      nav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

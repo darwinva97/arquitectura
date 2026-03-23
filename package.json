@@ -1,0 +1,16 @@
+{
+  "name": "estudio-linea-pura",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Estudio Linea Pura - Arquitectura y Diseno de Interiores",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.5.4"
+  }
+}

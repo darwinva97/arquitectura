@@ -1,0 +1,176 @@
+---
+const services = [
+  {
+    number: '01',
+    title: 'Diseno Arquitectonico',
+    description: 'Concebimos espacios desde su esencia. Cada proyecto nace de un dialogo profundo entre contexto, funcion y estetica, materializando visiones en estructuras que perduran.',
+    features: ['Proyecto ejecutivo', 'Modelado 3D y BIM', 'Gestion de permisos'],
+  },
+  {
+    number: '02',
+    title: 'Interiorismo',
+    description: 'Transformamos interiores en experiencias. Seleccionamos cada material, textura y elemento con precision artesanal para crear ambientes que emocionan.',
+    features: ['Diseno de concepto', 'Seleccion de materiales', 'Mobiliario a medida'],
+  },
+  {
+    number: '03',
+    title: 'Remodelacion',
+    description: 'Reinventamos lo existente. Renovamos espacios respetando su historia mientras los dotamos de nueva vida, funcionalidad y caracter contemporaneo.',
+    features: ['Diagnostico estructural', 'Rediseno integral', 'Supervision de obra'],
+  },
+  {
+    number: '04',
+    title: 'Paisajismo',
+    description: 'Extendemos la arquitectura al exterior. Disenamos jardines y espacios al aire libre que dialogan con el entorno natural y enriquecen la experiencia espacial.',
+    features: ['Diseno de jardines', 'Terrazas y patios', 'Iluminacion exterior'],
+  },
+];
+---
+
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="services__header">
+      <span class="section-label">Lo Que Hacemos</span>
+      <h2 class="section-title">Nuestros Servicios</h2>
+      <p class="section-subtitle">
+        Un enfoque integral que abarca cada dimension del espacio
+        habitable, desde la concepcion hasta el ultimo detalle.
+      </p>
+    </div>
+    <div class="services__list">
+      {services.map((service) => (
+        <article class="service-item">
+          <div class="service-item__number">{service.number}</div>
+          <div class="service-item__content">
+            <h3 class="service-item__title">{service.title}</h3>
+            <p class="service-item__desc">{service.description}</p>
+          </div>
+          <ul class="service-item__features">
+            {service.features.map((feature) => (
+              <li class="service-item__feature">
+                <span class="service-item__feature-dot"></span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding: var(--space-2xl) 0;
+    background: var(--color-light);
+  }
+
+  .services__header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .services__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-medium);
+    align-items: start;
+    transition: all var(--transition);
+  }
+
+  .service-item:last-child {
+    border-bottom: 1px solid var(--color-medium);
+  }
+
+  .service-item:hover {
+    padding-left: 1rem;
+  }
+
+  .service-item__number {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-accent);
+    padding-top: 0.15rem;
+  }
+
+  .service-item__content {
+    padding-right: var(--space-md);
+  }
+
+  .service-item__title {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    transition: color var(--transition);
+  }
+
+  .service-item:hover .service-item__title {
+    color: var(--color-accent);
+  }
+
+  .service-item__desc {
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--color-text-light);
+    line-height: 1.8;
+  }
+
+  .service-item__features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-top: 0.5rem;
+  }
+
+  .service-item__feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-text);
+  }
+
+  .service-item__feature-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .service-item {
+      grid-template-columns: 60px 1fr;
+      gap: var(--space-md);
+    }
+
+    .service-item__features {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .service-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+
+    .service-item:hover {
+      padding-left: 0;
+    }
+
+    .service-item__features {
+      grid-column: 1;
+      margin-top: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,174 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <span class="footer__logo-accent">Estudio</span>
+          <span class="footer__logo-main">Linea Pura</span>
+        </div>
+        <p class="footer__tagline">
+          Arquitectura y diseno de interiores.<br />
+          Creando espacios que trascienden.
+        </p>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <span class="footer__col-title">Navegacion</span>
+          <a href="#inicio">Inicio</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#filosofia">Filosofia</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__col-title">Servicios</span>
+          <a href="#servicios">Diseno Arquitectonico</a>
+          <a href="#servicios">Interiorismo</a>
+          <a href="#servicios">Remodelacion</a>
+          <a href="#servicios">Paisajismo</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__col-title">Redes</span>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">Pinterest</a>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Behance</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; {currentYear} Estudio Linea Pura. Todos los derechos reservados.</span>
+      <div class="footer__bottom-links">
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Terminos y condiciones</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-primary);
+    color: rgba(255, 255, 255, 0.6);
+    padding: var(--space-xl) 0 0;
+  }
+
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .footer__logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer__logo-accent {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .footer__logo-main {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--color-white);
+    letter-spacing: -0.02em;
+  }
+
+  .footer__tagline {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .footer__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer__col-title {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__col a {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color var(--transition);
+  }
+
+  .footer__col a:hover {
+    color: var(--color-white);
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .footer__bottom-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer__bottom-links a {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.75rem;
+    transition: color var(--transition);
+  }
+
+  .footer__bottom-links a:hover {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  @media (max-width: 768px) {
+    .footer__top {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .footer__links {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+  }
+</style>

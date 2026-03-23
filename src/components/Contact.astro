@@ -1,0 +1,220 @@
+---
+---
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="contact__layout">
+      <div class="contact__info">
+        <span class="section-label">Contacto</span>
+        <h2 class="section-title">Iniciemos su Proyecto</h2>
+        <p class="contact__text">
+          Cada gran proyecto comienza con una conversacion. Cuentenos su vision
+          y juntos la transformaremos en realidad arquitectonica.
+        </p>
+        <div class="contact__details">
+          <div class="contact__detail">
+            <span class="contact__detail-label">Estudio</span>
+            <span class="contact__detail-value">Av. Reforma 412, Piso 8<br />Col. Juarez, CDMX 06600</span>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__detail-label">Telefono</span>
+            <span class="contact__detail-value">+52 (55) 4120 8830</span>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__detail-label">Email</span>
+            <span class="contact__detail-value">hola@lineapura.mx</span>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__detail-label">Horario</span>
+            <span class="contact__detail-value">Lun - Vie: 9:00 - 18:00</span>
+          </div>
+        </div>
+      </div>
+      <form class="contact__form" action="#" method="POST">
+        <div class="form__row">
+          <div class="form__group">
+            <label for="name" class="form__label">Nombre</label>
+            <input type="text" id="name" name="name" class="form__input" placeholder="Su nombre completo" required />
+          </div>
+          <div class="form__group">
+            <label for="email" class="form__label">Email</label>
+            <input type="email" id="email" name="email" class="form__input" placeholder="correo@ejemplo.com" required />
+          </div>
+        </div>
+        <div class="form__group">
+          <label for="service" class="form__label">Servicio de interes</label>
+          <select id="service" name="service" class="form__input form__select">
+            <option value="">Seleccionar servicio</option>
+            <option value="arquitectonico">Diseno Arquitectonico</option>
+            <option value="interiorismo">Interiorismo</option>
+            <option value="remodelacion">Remodelacion</option>
+            <option value="paisajismo">Paisajismo</option>
+            <option value="integral">Proyecto Integral</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label for="message" class="form__label">Mensaje</label>
+          <textarea id="message" name="message" class="form__input form__textarea" rows="5" placeholder="Cuentenos sobre su proyecto, ubicacion, metraje estimado..."></textarea>
+        </div>
+        <button type="submit" class="form__submit">
+          <span>Enviar Consulta</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: var(--space-2xl) 0;
+    background: var(--color-white);
+  }
+
+  .contact__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .contact__text {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--space-lg);
+    max-width: 420px;
+  }
+
+  .contact__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contact__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .contact__detail-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .contact__detail-value {
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form__label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .form__input {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-medium);
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--color-text);
+    transition: border-color var(--transition);
+    background: transparent;
+    width: 100%;
+  }
+
+  .form__input::placeholder {
+    color: #bbb;
+  }
+
+  .form__input:focus {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .form__select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0 center;
+  }
+
+  .form__textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+    line-height: 1.7;
+  }
+
+  .form__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 2.5rem;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+    align-self: flex-start;
+    border: none;
+  }
+
+  .form__submit:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(184, 134, 11, 0.25);
+  }
+
+  .form__submit svg {
+    transition: transform var(--transition);
+  }
+
+  .form__submit:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 768px) {
+    .contact__layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .form__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
